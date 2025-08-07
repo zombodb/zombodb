@@ -27,7 +27,7 @@ pub extern "C" fn ambulkdelete(
     let options = ZDBIndexOptions::from_relation(&index_relation);
     let es_index_name = options.index_name();
     let oldest_xmin = {
-        #[cfg(any(feature = "pg12", feature = "pg13"))]
+        #[cfg(feature = "pg13")]
         unsafe {
             pg_sys::TransactionIdLimitedForOldSnapshots(
                 pg_sys::GetOldestXmin(info.index, pg_sys::PROCARRAY_FLAGS_VACUUM as i32),
@@ -35,7 +35,7 @@ pub extern "C" fn ambulkdelete(
             )
         }
 
-        #[cfg(any(feature = "pg14", feature = "pg15"))]
+        #[cfg(any(feature = "pg14", feature = "pg15", feature = "pg16", feature = "pg17"))]
         unsafe {
             pg_sys::GetOldestNonRemovableTransactionId(std::ptr::null_mut())
             // let mut limit_xid = 0;

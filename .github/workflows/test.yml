@@ -14,9 +14,10 @@ jobs:
 
     strategy:
       matrix:
-        version: [ 12, 13, 14, 15 ]
+        version: [ 13, 14, 15, 16, 17 ]
         os: [ "ubuntu-latest" ]
         es_version: [ "7.17.0" ]
+      fail-fast: false
 
     steps:
       - uses: actions/checkout@v2
